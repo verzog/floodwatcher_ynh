@@ -1,4 +1,4 @@
-# Flood Watcher (SEQ Flood Watch) — version 0.19.45
+# Flood Watcher (SEQ Flood Watch) — version 0.19.46
 
 A community flood dashboard for Queensland catchments, starting with the Brisbane River and the
 Mary River. It collects rainfall and river heights from public sources, stores them, and shows
@@ -22,6 +22,17 @@ Moving an existing My Webapp install across: see
 in the package.
 
 The rest of this file covers the older manual set-up in My Webapp.
+
+## Changes in 0.19.46
+
+- **History download: faster daily step, and network blips retried.** Two fixes from a full Fitzroy
+  run. (1) The daily whole-record step (step 4) was using the same 30-day windows as the hourly
+  step, firing thousands of tiny requests over hours and tiring WMIP into timeouts; daily data
+  aggregates server-side, so it now uses a much larger window (new `history → daily_fetch_days`,
+  default two years), turning thousands of requests into ~150 and step 4 from hours into minutes.
+  (2) The retry added in 0.19.45 now also covers curl-level network errors ("connection reset by
+  peer", "recv failure", any `Request failed:` blip), not just WMIP's own busy messages. No change
+  to the running site.
 
 ## Changes in 0.19.45
 
