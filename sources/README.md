@@ -1,4 +1,4 @@
-# Flood Watcher (SEQ Flood Watch) — version 0.19.39
+# Flood Watcher (SEQ Flood Watch) — version 0.19.40
 
 A community flood dashboard for Queensland catchments, starting with the Brisbane River and the
 Mary River. It collects rainfall and river heights from public sources, stores them, and shows
@@ -22,6 +22,16 @@ Moving an existing My Webapp install across: see
 in the package.
 
 The rest of this file covers the older manual set-up in My Webapp.
+
+## Changes in 0.19.40
+
+- **Fitzroy River (Rockhampton and the Central Highlands) — gauges, rain, warnings and roads.** Added
+  the Central Queensland BoM river maps (IDQ65331/65335/65436) and rain tiles (IDQ65345/46 and the
+  smaller 65341/42, 65438) so the Fitzroy's gauges collect across the Nogoa, Comet, Mackenzie,
+  Dawson, Isaac, Connors, Callide, Dee and Don systems, plus its 50 state (WMIP) river gauges, BoM
+  warning keywords, and the Rockhampton, Central Highlands, Banana, Isaac and Livingstone councils
+  for road closures. Still to come for the Fitzroy (it's a very large catchment): the river network,
+  dams (Fairbairn, Callide — Sunwater, so no live feed) and a flood overlay.
 
 ## Changes in 0.19.39
 

@@ -52,8 +52,11 @@ return [
         // IDQ65333: the Central Queensland coast river map (Gladstone north). Added for the Boyne
         // (Awoonga Dam, Benaraby) and pre-loads the Calliope and Fitzroy gauges as those are built
         // (bin/discover_catchment.php boyne, 28/10/2026).
+        // IDQ65331/65335/65436: the rest of the Fitzroy's gauges (the Isaac–Connors system to the
+        // north, and the Nogoa/Comet/Mackenzie inland maps) not already on IDQ65323/65329/65333
+        // (bin/discover_catchment.php fitzroy, 04/12/2026).
         'river_maps'        => ['IDQ65412.html', 'IDQ65420.html', 'IDQ65323.html', 'IDQ65325.html',
-            'IDQ65329.html', 'IDQ65333.html'],
+            'IDQ65329.html', 'IDQ65333.html', 'IDQ65331.html', 'IDQ65335.html', 'IDQ65436.html'],
         // Rain pages come in threes: 24 hours, since 9am and past hour (checked 25/10/2026 from the
         // period each gauge's figure covers). South-east Queensland: IDQ65413-15; Wide Bay and
         // Burnett, with the Mary River: IDQ65421-23. The inland Condamine–Balonne spans five BoM
@@ -61,10 +64,13 @@ return [
         // bin/discover_catchment.php condamine, 25/10/2026). The tiles overlap, so this is full
         // coverage rather than a minimal set; only the past-hour and since-9am tiles are used (the
         // dashboard totals its own 24 hours from the stored hourly readings).
+        // IDQ65345/46 and IDQ65341/42, 65438: the Central Queensland rain tiles for the Fitzroy
+        // (bin/discover_catchment.php fitzroy, 04/12/2026).
         'rain_maps'         => ['IDQ65415.html', 'IDQ65423.html', 'IDQ65340.html', 'IDQ65348.html',
-            'IDQ65350.html', 'IDQ65352.html', 'IDQ65431.html'],
+            'IDQ65350.html', 'IDQ65352.html', 'IDQ65431.html', 'IDQ65346.html', 'IDQ65342.html'],
         'rain_9am_maps'     => ['IDQ65414.html', 'IDQ65422.html', 'IDQ65339.html', 'IDQ65347.html',
-            'IDQ65349.html', 'IDQ65351.html', 'IDQ65430.html'],
+            'IDQ65349.html', 'IDQ65351.html', 'IDQ65430.html', 'IDQ65345.html', 'IDQ65341.html',
+            'IDQ65438.html'],
         // Brisbane River gauges: BoM's Brisbane/Moreton gauge group, less data/bom_exclude.csv. Gauges
         // for the other live catchments are those inside the catchment's outline (lib/catchments.php).
         'river_group'       => 'IDQ65389',
@@ -127,6 +133,15 @@ return [
             ],
             'calliope' => [
                 'Calliope River', 'Calliope', 'Castlehope', 'Leixlip Creek', 'Police Creek',
+            ],
+            // Fitzroy (Rockhampton and the Central Highlands). River names and towns from the discover
+            // run; "Don River" here is the Fitzroy's (the Bowen Don, basin 121, isn't a live catchment).
+            'fitzroy' => [
+                'Fitzroy River', 'Dawson River', 'Mackenzie River', 'Nogoa River', 'Comet River',
+                'Isaac River', 'Connors River', 'Callide Creek', 'Dee River', 'Don River',
+                'Theresa Creek', 'Rockhampton', 'Emerald', 'Theodore', 'Taroom', 'Moura', 'Baralaba',
+                'Duaringa', 'Springsure', 'Clermont', 'Blackwater', 'Mount Morgan', 'Biloela',
+                'Gracemere', 'Fairbairn',
             ],
             // Condamine–Balonne (inland). River/creek and town names from the discover run; a few
             // generic creek names (Emu, Sandy) and collision-prone tokens (Tara → Tarampa) are left
@@ -373,6 +388,7 @@ return [
             'baffle'     => ['Gladstone', 'Bundaberg'],
             'boyne'      => ['Gladstone'],
             'calliope'   => ['Gladstone'],
+            'fitzroy'    => ['Rockhampton', 'Central Highlands', 'Banana', 'Isaac', 'Livingstone'],
             'condamine'  => ['Toowoomba', 'Western Downs', 'Southern Downs', 'Maranoa', 'Balonne'],
         ],
         'types_all'    => ['Flooding'],          // Always shown.
