@@ -1,4 +1,4 @@
-# Flood Watcher (SEQ Flood Watch) — version 0.19.44
+# Flood Watcher (SEQ Flood Watch) — version 0.19.45
 
 A community flood dashboard for Queensland catchments, starting with the Brisbane River and the
 Mary River. It collects rainfall and river heights from public sources, stores them, and shows
@@ -22,6 +22,16 @@ Moving an existing My Webapp install across: see
 in the package.
 
 The rest of this file covers the older manual set-up in My Webapp.
+
+## Changes in 0.19.45
+
+- **History download rides out WMIP's busy spells.** WMIP serves only about two requests at once;
+  when it's busy it returns its "client took too long" page or error 219 ("more than 2 concurrent
+  request"). `bin/history_fetch.php` now retries a request that hits one of those transient timeouts
+  (three tries by default, waiting a few seconds more each time, set by `history → retry_tries` and
+  `retry_wait_ms`) before leaving it for the next run, so a passing wobble no longer drops a year's
+  data. A real error (unknown gauge or variable) still fails straight away. Run one region at a time
+  — several at once are what trip WMIP's two-request limit. No change to the running site.
 
 ## Changes in 0.19.44
 

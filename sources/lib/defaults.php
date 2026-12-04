@@ -489,6 +489,13 @@ return [
         // and stitch the pieces together. ~30 is close to the event windows that already work;
         // raise it if your server finds WMIP serves longer spans reliably (fewer requests).
         'fetch_days'           => 30,
+        // WMIP serves only about two requests at once; when busy it returns its "client took too
+        // long" page or error 219 ("more than 2 concurrent request"). Each request is tried this
+        // many times, waiting retry_wait_ms × the attempt number between tries, before it's left
+        // for the next run. Don't run several history_fetch regions at the same time — that is what
+        // trips the two-request limit; one region at a time is the reliable way.
+        'retry_tries'          => 3,
+        'retry_wait_ms'        => 3000,
         'regions'              => [
             // Lockyer Valley: state stations from Helidon down to Rifle Range Road, and tributaries.
             'lockyer' => ['143203C', '143207B', '143209B', '143210B', '143212A', '143213C', '143229A', '143233A'],

@@ -8,4 +8,4 @@
 
 declare(strict_types=1);
 
-return '0.19.44';
+return '0.19.45';

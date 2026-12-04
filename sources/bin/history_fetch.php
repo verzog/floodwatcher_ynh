@@ -46,6 +46,8 @@ $lock = sfw_lock('history_' . $region);
 $offset = (int) $qld['tz_offset_hours'] * 3600; // WMIP times are Brisbane time.
 $pause = (int) $hist['pause_ms'] * 1000;
 $maxdays = max(1, (int) ($hist['fetch_days'] ?? 30)); // Longest span per WMIP request (lesson 5).
+$tries = max(1, (int) ($hist['retry_tries'] ?? 3));   // Attempts per request on a transient WMIP timeout.
+$waitms = max(0, (int) ($hist['retry_wait_ms'] ?? 3000)); // Base wait between those attempts (grows per try).
 foreach (['', '/rain', '/events', '/daily'] as $sub) {
     if (!is_dir($dir . $sub) && !mkdir($dir . $sub, 0750, true) && !is_dir($dir . $sub)) {
         sfw_fail("Cannot create {$dir}{$sub}");
@@ -69,13 +71,39 @@ function hist_log(string $dir, string $message): void
 }
 
 /**
- * Ask WMIP for one measurement at one station. Returns [UTC time => value], or null if the
- * station has no such data for the period. Throws on network or service errors.
+ * True when a WMIP failure message looks transient — WMIP was busy or slow, not a real problem
+ * with the request. WMIP serves only about two requests at once; when more pile up it returns its
+ * "the client took too long … the server closed the connection" page (HTTP 408) or error 219
+ * ("more than 2 concurrent request for more than 30 seconds"). These clear on a short wait, so
+ * hist_get retries them. A genuine problem (unknown variable, bad station) is not matched here and
+ * fails straight away. See CLAUDE.md lesson 5.
+ */
+function hist_is_transient(string $msg): bool
+{
+    $m = strtolower($msg);
+    foreach (['took too long', 'closed the connection', 'concurrent request', 'timed out', 'timeout'] as $needle) {
+        if (str_contains($m, $needle)) {
+            return true;
+        }
+    }
+    // A transient HTTP status, from either transport in lib/http.php: curl says "Status 503 from
+    // source", the stream fallback (no curl extension) says "HTTP 503 from source". Match both.
+    foreach (['408', '429', '500', '502', '503', '504'] as $code) {
+        if (str_contains($m, "status {$code}") || str_contains($m, "http {$code}")) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
+ * One request to WMIP for one measurement at one station. Returns [UTC time => value], or null if
+ * the station has no such data for the period. Throws on network or service errors.
  *
  * @param array<string, string> $p
  * @return array<int, float>|null
  */
-function hist_get(string $url, string $site, array $p, int $from, int $to, string $interval, int $offset): ?array
+function hist_get_once(string $url, string $site, array $p, int $from, int $to, string $interval, int $offset): ?array
 {
     $data = sfw_wmip_traces($url, $p, $site, $from, $to, $offset, $interval);
     $err = (int) ($data['error_num'] ?? 0);
@@ -100,6 +128,38 @@ function hist_get(string $url, string $site, array $p, int $from, int $to, strin
 }
 
 /**
+ * hist_get_once with a retry on a transient WMIP timeout (see hist_is_transient). Tries up to
+ * $tries times, waiting $waitms × the attempt number between tries so a busy spell has time to
+ * clear, then lets the error through for the caller to record and retry next run. A non-transient
+ * error throws on the first try. $tries = 1 means no retry (the old behaviour).
+ *
+ * @param array<string, string> $p
+ * @return array<int, float>|null
+ */
+function hist_get(
+    string $url,
+    string $site,
+    array $p,
+    int $from,
+    int $to,
+    string $interval,
+    int $offset,
+    int $tries = 1,
+    int $waitms = 0
+): ?array {
+    for ($attempt = 1; ; $attempt++) {
+        try {
+            return hist_get_once($url, $site, $p, $from, $to, $interval, $offset);
+        } catch (Throwable $e) {
+            if ($attempt >= $tries || !hist_is_transient($e->getMessage())) {
+                throw $e;
+            }
+            usleep($waitms * 1000 * $attempt);
+        }
+    }
+}
+
+/**
  * Fetch a long span from WMIP in windows of at most $maxdays each and merge the readings. WMIP
  * closes a request that runs too long (HTTP 408 on a year of hourly data; CLAUDE.md lesson 5), so
  * the long-range steps ask for one window at a time. $from/$to are UTC. A window that errors
@@ -119,14 +179,16 @@ function hist_get_windowed(
     string $interval,
     int $offset,
     int $maxdays,
-    int $pause
+    int $pause,
+    int $tries = 1,
+    int $waitms = 0
 ): ?array {
     $span = $maxdays * 86400;
     $out = [];
     $any = false;
     for ($wstart = $from; $wstart <= $to; $wstart += $span) {
         $wend = min($wstart + $span - 1, $to);
-        $part = hist_get($url, $site, $p, $wstart, $wend, $interval, $offset);
+        $part = hist_get($url, $site, $p, $wstart, $wend, $interval, $offset, $tries, $waitms);
         if ($part !== null) {
             $out += $part;
             $any = true;
@@ -201,7 +263,7 @@ foreach ($sites as $site) {
         }
         try {
             $series = hist_get_windowed($qld['url'], $site, $params['rain'], gmmktime(0, 0, 0, 1, 1, $y) - $offset,
-                gmmktime(0, 0, 0, 1, 1, $y + 1) - $offset - 1, 'hour', $offset, $maxdays, $pause);
+                gmmktime(0, 0, 0, 1, 1, $y + 1) - $offset - 1, 'hour', $offset, $maxdays, $pause, $tries, $waitms);
             $got += hist_save($file, $series, true);
         } catch (Throwable $e) {
             $errors++;
@@ -305,12 +367,12 @@ foreach ($events as $n => $ev) {
             }
             try {
                 if ($kind === 'F') {
-                    $series = hist_get($qld['url'], $site, $params['flow'], $ev['start'], $ev['end'], 'hour', $offset);
+                    $series = hist_get($qld['url'], $site, $params['flow'], $ev['start'], $ev['end'], 'hour', $offset, $tries, $waitms);
                 } else {
                     $series = null;
                     foreach ($hmode[$site] ?? ['hmax', 'hpt'] as $mode) {
                         try {
-                            $series = hist_get($qld['url'], $site, $params[$mode], $ev['start'], $ev['end'], 'hour', $offset);
+                            $series = hist_get($qld['url'], $site, $params[$mode], $ev['start'], $ev['end'], 'hour', $offset, $tries, $waitms);
                             $hmode[$site] = [$mode];
                             break;
                         } catch (RuntimeException $e) {
@@ -343,7 +405,7 @@ foreach ($sites as $site) {
         }
         try {
             $series = hist_get_windowed($qld['url'], $site, $params[$p], gmmktime(0, 0, 0, 1, 1, $from) - $offset,
-                gmmktime(0, 0, 0, 1, 1, $thisyear + 1) - $offset - 1, $interval, $offset, $maxdays, $pause);
+                gmmktime(0, 0, 0, 1, 1, $thisyear + 1) - $offset - 1, $interval, $offset, $maxdays, $pause, $tries, $waitms);
             hist_save($file, $series); // null (no data in any window) saves "# none"; an error is not reached here.
         } catch (Throwable $e) {
             $errors++;
