@@ -666,6 +666,28 @@ return [
                 'record' => 'Since 1995, 12 of 14 floods at Rifle Range Rd followed this much rain; it also happened 24 times without a flood there',
             ],
         ],
+        [
+            'key'      => 'nogoa_emerald',
+            'catchment' => 'fitzroy',
+            'name'     => 'Emerald (Nogoa River, from Theresa Creek)',
+            'place'    => 'Emerald',
+            'lat'      => -23.5297,
+            'lon'      => 148.1664,
+            // Fairbairn Dam holds back the Nogoa above Emerald, so the flooding that reaches town
+            // comes down Theresa Creek, which joins the Nogoa at Emerald. The shaded area is the
+            // flood-prone land from the lower Theresa Creek through Emerald down to Duck Ponds
+            // (the seeds below), not the dam-controlled Nogoa above.
+            'bbox'     => [-23.60, 148.05, -23.38, 148.55],
+            'seeds'    => [[-23.5297, 148.1664], [-23.4817, 148.4728], [-23.4292, 148.1514]],
+            'triggers' => [
+                ['label' => 'Theresa Creek at Valeria', 'ids' => ['B035187-H', 'Q130210A-H'], 'm' => 8.5],
+            ],
+            'lead'     => 'about 2 days (40 to 70 hours)',
+            'record'   => 'Since 1996, Theresa Creek at Valeria reached 8.5 m before 11 of the 17 '
+                . 'Nogoa floods at Duck Ponds below Emerald (the other 6 came down the Nogoa itself '
+                . 'when Fairbairn Dam was releasing, not from Theresa Creek); twice in 13 it reached '
+                . '8.5 m and Duck Ponds stayed just under its minor level',
+        ],
     ],
 
     // Gauge alerts shown on the page (and later sent by push and email).
