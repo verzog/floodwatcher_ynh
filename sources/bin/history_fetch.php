@@ -81,9 +81,15 @@ function hist_log(string $dir, string $message): void
 function hist_is_transient(string $msg): bool
 {
     $m = strtolower($msg);
-    foreach (['took too long', 'closed the connection', 'concurrent request', 'timed out', 'timeout',
-        'status 408', 'status 429', 'status 500', 'status 502', 'status 503', 'status 504'] as $needle) {
+    foreach (['took too long', 'closed the connection', 'concurrent request', 'timed out', 'timeout'] as $needle) {
         if (str_contains($m, $needle)) {
+            return true;
+        }
+    }
+    // A transient HTTP status, from either transport in lib/http.php: curl says "Status 503 from
+    // source", the stream fallback (no curl extension) says "HTTP 503 from source". Match both.
+    foreach (['408', '429', '500', '502', '503', '504'] as $code) {
+        if (str_contains($m, "status {$code}") || str_contains($m, "http {$code}")) {
             return true;
         }
     }
