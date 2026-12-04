@@ -1,4 +1,4 @@
-# Flood Watcher (SEQ Flood Watch) — version 0.19.43
+# Flood Watcher (SEQ Flood Watch) — version 0.19.44
 
 A community flood dashboard for Queensland catchments, starting with the Brisbane River and the
 Mary River. It collects rainfall and river heights from public sources, stores them, and shows
@@ -22,6 +22,16 @@ Moving an existing My Webapp install across: see
 in the package.
 
 The rest of this file covers the older manual set-up in My Webapp.
+
+## Changes in 0.19.44
+
+- **History download no longer times out on WMIP.** `bin/history_fetch.php` asked the state water
+  service for a whole year of hourly rainfall (and ten years of daily records) in one request, which
+  ran past WMIP's request time-limit and came back as an HTTP 408 "the client took too long" page
+  for every station. The long-range steps now fetch a window at a time (default 30 days, set by the
+  new `history → fetch_days`) and stitch the pieces together — close to the event windows that
+  already worked. Year-by-year files are unchanged, so a stopped run still carries on where it left
+  off. No change to the running site.
 
 ## Changes in 0.19.43
 
