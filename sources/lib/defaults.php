@@ -135,10 +135,13 @@ return [
                 'Calliope River', 'Calliope', 'Castlehope', 'Leixlip Creek', 'Police Creek',
             ],
             // Fitzroy (Rockhampton and the Central Highlands). River names and towns from the discover
-            // run; "Don River" here is the Fitzroy's (the Bowen Don, basin 121, isn't a live catchment).
+            // run. "Don River" is left out on purpose: keywords are matched as plain substrings
+            // (lib/warnings.php), so it would also catch BoM's "Don River at Bowen" (basin 121) and tag
+            // that warning to the Fitzroy. The Fitzroy's own Don is minor and its area is covered by the
+            // Dee River and Mount Morgan keywords.
             'fitzroy' => [
                 'Fitzroy River', 'Dawson River', 'Mackenzie River', 'Nogoa River', 'Comet River',
-                'Isaac River', 'Connors River', 'Callide Creek', 'Dee River', 'Don River',
+                'Isaac River', 'Connors River', 'Callide Creek', 'Dee River',
                 'Theresa Creek', 'Rockhampton', 'Emerald', 'Theodore', 'Taroom', 'Moura', 'Baralaba',
                 'Duaringa', 'Springsure', 'Clermont', 'Blackwater', 'Mount Morgan', 'Biloela',
                 'Gracemere', 'Fairbairn',
