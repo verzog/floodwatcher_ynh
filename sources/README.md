@@ -1,4 +1,4 @@
-# Flood Watcher (SEQ Flood Watch) — version 0.19.47
+# Flood Watcher (SEQ Flood Watch) — version 0.19.48
 
 A community flood dashboard for Queensland catchments, starting with the Brisbane River and the
 Mary River. It collects rainfall and river heights from public sources, stores them, and shows
@@ -22,6 +22,16 @@ Moving an existing My Webapp install across: see
 in the package.
 
 The rest of this file covers the older manual set-up in My Webapp.
+
+## Changes in 0.19.48
+
+- **First Fitzroy prediction rule: Emerald.** Added a flood-potential rule for Emerald worked out
+  from 36 years of state-gauge history. Fairbairn Dam holds back the Nogoa above Emerald, so the
+  flooding that reaches town comes down Theresa Creek: when **Theresa Creek at Valeria** reaches
+  8.5 m (its moderate level), Nogoa flooding below Emerald (at Duck Ponds) followed about two days
+  later in 11 of the 17 floods since 1996 — the other six came down the dam-controlled Nogoa, a
+  different mechanism. Shown as a purple prediction over the lower Theresa/Emerald flood area, like
+  the Lockyer rule. No rain-watch component yet (gauge trigger only).
 
 ## Changes in 0.19.47
 
