@@ -1,4 +1,4 @@
-# Flood Watcher (SEQ Flood Watch) — version 0.19.41
+# Flood Watcher (SEQ Flood Watch) — version 0.19.42
 
 A community flood dashboard for Queensland catchments, starting with the Brisbane River and the
 Mary River. It collects rainfall and river heights from public sources, stores them, and shows
@@ -22,6 +22,19 @@ Moving an existing My Webapp install across: see
 in the package.
 
 The rest of this file covers the older manual set-up in My Webapp.
+
+## Changes in 0.19.42
+
+- **Fitzroy river network and flood map.** Wired the Fitzroy's gauges into the river network
+  (`data/network.csv`), so a flood upstream now shows as a notice downstream, and the "water coming
+  here" score follows the whole system: the Fitzroy main stem (Rockhampton back up through The Gap to
+  Riverslea), the Mackenzie (Nogoa + Comet), the Dawson (Taroom north, with the Don, Dee and Callide
+  Creek), and the Isaac (with the Connors). The three Sunwater dams (Fairbairn, Callide, Kroombit)
+  sit on the network. This is a first pass from gauge positions — the main stems are solid, but
+  almost every tributary join is marked "check" and needs a local eye to confirm. Also added the
+  Fitzroy's state broad-scale floodplain to the flood-map layers.
+- Fixed the Condamine–Balonne floodplain colour (it was showing in the fallback grey instead of the
+  floodplain pink).
 
 ## Changes in 0.19.41
 
