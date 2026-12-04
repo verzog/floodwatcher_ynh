@@ -394,3 +394,135 @@ B539140-H,B539131-H,dam,Milton into Lake Awoonga (Awoonga Dam)
 B539131-H,B539125-H,,Awoonga Dam to Benaraby
 # ---- Diglum Creek ----
 B539130-H,B539131-H,dam,Diglum Creek (Marlua) into Lake Awoonga; check
+
+# ======== Fitzroy River catchment ========
+# Ordered from BoM gauge positions (bin/discover_catchment.php fitzroy). The Fitzroy is Queensland's
+# largest coastal catchment: the Mackenzie River (itself the Nogoa + Comet) and the Dawson River
+# join near Duaringa to form the Fitzroy, which loops north through The Gap then back south to
+# Rockhampton and the sea. The main stems (Fitzroy, Dawson, Mackenzie, Nogoa, Comet, Isaac) are the
+# confident part; almost every tributary join is a best guess from position and is marked "check" —
+# please correct them (a local eye on Central Queensland would help most). The Sunwater dams
+# (Fairbairn on the Nogoa, Callide and Kroombit on Callide Creek) carry the "dam" flag. Left out for
+# now, pending a check: Maranoa River at Springfield (B043099-H, belongs to the Balonne-Condamine
+# Maranoa, caught by the box), Clermont-Rubyvale Rd (B535160-H, road-named, no clear waterway),
+# Raglan Creek at Old Station (B539101-H, a separate coastal creek to the sea near Raglan), Connor
+# Creek at Port Alma (B539075-H, tidal delta at the mouth), and Isaac River at Marlborough Ck
+# (B534031-H, its position sits well east of the Isaac-Mackenzie junction and looks misplaced).
+# ---- Fitzroy River (main stem; Mackenzie + Dawson to the sea at Keppel Bay) ----
+B539041-H,B539281-H,,Riverslea to Hanrahans Crossing; check
+B539281-H,B033285-H,,Hanrahans Crossing to The Gap; check
+B033285-H,B533029-H,,The Gap to Wattlebank; check: these two sit close together at the northern loop
+B533029-H,B033310-H,,Wattlebank to South Yaamba; check
+B033310-H,B039347-H,,South Yaamba to Laurel Bank
+B039347-H,B539258-H,,Laurel Bank to Rockhampton (Barrage)
+B539258-H,,,Rockhampton; the Fitzroy reaches the sea at Keppel Bay
+# ---- Mackenzie River (Nogoa + Comet, east to the Fitzroy) ----
+B535095-H,B535027-H,,Rileys Crossing to Bedford Weir; check
+B535027-H,B035295-H,,Bedford Weir to Bingegang Weir; check
+B035295-H,B535022-H,,Bingegang Weir headwater to tailwater
+B535022-H,B034096-H,,Bingegang to Tartrus; check
+B034096-H,B535163-H,,Tartrus to Coolmaringa; check
+B535163-H,B535113-H,,Coolmaringa to Foleyvale; check
+B535113-H,B539041-H,,Mackenzie River meets the Dawson to form the Fitzroy near Riverslea
+# ---- Nogoa River (through Fairbairn Dam / Lake Maraboon, to the Mackenzie) ----
+B535125-H,B535099-H,,Petrona to Raymond; check
+B535099-H,B535153-H,,Raymond to Glenlee; check
+B535153-H,B035251-H|B535156-H,,Glenlee to Craigmore
+B035251-H|B535156-H,B035241-H,dam,Craigmore into Fairbairn Dam (Lake Maraboon)
+B035241-H,B535076-H,,Fairbairn Dam to Emerald
+B535076-H,B535097-H,,Emerald to Duckponds
+B535097-H,B535095-H,,Nogoa River meets the Comet to form the Mackenzie near Rileys Crossing; check
+# ---- Theresa Creek (to the Nogoa near Emerald) ----
+B535162-H,B035187-H,,Theresa Creek Dam to Valeria; check
+B035187-H,B535098-H,,Valeria to Gregory Highway; check
+B535098-H,B535076-H,,Theresa Creek; check: joins the Nogoa near Emerald
+# ---- Sandy Creek (Clermont; to Theresa Creek) ----
+B535028-H,B535103-H,,Clermont to Clermont Bridge; check
+B535103-H,B035187-H,,Sandy Creek at Clermont; check: joins Theresa Creek near Valeria, below Theresa Creek Dam (confirm whether it instead drains into the dam storage, which would make this a dam-held join)
+# ---- Retreat Creek and Policemans Creek (gemfields; to the Nogoa near Emerald) ----
+B535114-H,B535221-H,,Keilambete to Graves Hill; check
+B535221-H,B535100-H,,Graves Hill to Sapphire; check
+B535077-H,B535100-H,,Policemans Creek at Rubyvale; check: joins Retreat Creek near Sapphire
+B535100-H,B535076-H,,Retreat Creek; check: joins the Nogoa near Emerald
+# ---- Medway, Borilla and Capella creeks (to the Nogoa) ----
+B535178-H,B535154-H,,Medway Creek, Medway to Serpentine; check
+B535154-H,B535153-H,,Medway Creek; check: joins the Nogoa near Glenlee
+B535175-H,B035251-H|B535156-H,,Borilla Creek; check: joins the Nogoa near Craigmore
+B535220-H,B535097-H,,Capella Creek; check: joins the Nogoa near Duckponds
+# ---- Comet River (to the Mackenzie) ----
+B535108-H,B535109-H,,The Crescent to Rolleston; check
+B535109-H,B535010-H,,Rolleston to The Lake; check
+B535010-H,B035276-H,,The Lake to Springsure Creek Junction; check
+B035276-H,B535094-H,,Springsure Creek Junction to Comet Weir; check
+B535094-H,B535095-H,,Comet River; check: joins the Nogoa to form the Mackenzie near Rileys Crossing
+# ---- Carnarvon, Brown, Rocky, Panorama and Arcadia creeks (to the Comet) ----
+B535054-H,B535108-H,,Carnarvon Creek at Rewan; check: joins the upper Comet near The Crescent
+B535180-H,B535108-H,,Rocky Creek at Consuelo; check: joins the upper Comet near The Crescent
+B535052-H,B535109-H,,Brown River at Lake Brown; check: joins the Comet near Rolleston
+B535107-H,B535214-H,,Panorama Creek, Mt Panorama to Dawson Highway; check
+B535214-H,B535010-H,,Panorama Creek; check: joins the Comet near The Lake
+B535200-H,B535108-H,,Arcadia Creek at Arcadia Valley; check: joins the upper Comet (uncertain; may drain to the Dawson)
+# ---- Dawson River (Taroom north to the Fitzroy) ----
+B535032-H,B535142-H,,Utopia Downs to Tarana Crossing; check: upper Dawson order uncertain
+B535142-H,B035282-H,,Tarana Crossing to Taroom; check
+B035282-H,B539070-H,,Taroom to Gyranda Weir
+B539070-H,B539065-H,,Gyranda Weir to Isla-Delusion Crossing
+B539065-H,B535110-H,,Isla-Delusion Crossing to Theodore Weir
+B535110-H,B539043-H,,Theodore Weir to Woodleigh
+B539043-H,B539081-H,,Woodleigh to Moura Weir
+B539081-H,B539095-H,,Moura Weir to Bindaree
+B539095-H,B539080-H|B539079-H,,Bindaree to Baralaba (headwater and tailwater)
+B539080-H|B539079-H,B535015-H,,Baralaba to Beckers
+B535015-H,B539090-H,,Beckers to Knebworth
+B539090-H,B539041-H,,Knebworth; the Dawson meets the Mackenzie to form the Fitzroy near Riverslea
+# ---- Juandah, Palm Tree, Robinson, Eurombah, Roundstone and Mimosa creeks (to the Dawson) ----
+B535013-H,B035273-H,,Juandah Creek, Windamere to Chilgerrie Hill; check
+B035273-H,B035282-H,,Juandah Creek; check: joins the Dawson near Taroom
+B535049-H,B035282-H,,Palm Tree Creek at La Palma; check: joins the Dawson near Taroom
+B535055-H,B035282-H,,Robinson Creek at Broadmere; check: joins the Dawson near Taroom
+B535111-H,B035282-H,,Eurombah Creek at Brookfield; check: joins the Dawson near Taroom
+B535050-H,B539043-H,,Roundstone Creek at Dawson Highway; check: joins the Dawson near Woodleigh
+B535124-H,B535021-H,,Mimosa Creek, Karamea to Redcliffe; check
+B535021-H,B539095-H,,Mimosa Creek; check: joins the Dawson near Bindaree
+B039008-H,B539090-H,,Herbert Creek at Boolburra; check: joins the Dawson near Knebworth
+# ---- Don River and Dee River (to the Dawson near Baralaba) ----
+B539062-H,B539057-H,,Don River, Kingsborough to Rannes; check
+B539057-H,B539080-H|B539079-H,,Don River; check: joins the Dawson near Baralaba
+B539102-H,B539056-H,,Dee River, Dairy Creek to Kenbula; check
+B539056-H,B539016-H,,Dee River, Kenbula to Wura; check
+B539016-H,B539219-H,,Dee River, Wura to Dululu; check
+B539219-H,B539057-H,,Dee River at Dululu; check: joins the Don River near Rannes
+B539173-H,B539057-H,,Pocket Creek at Wowan; check: joins the Don River near Rannes
+# ---- Callide Creek (through Callide Dam, to the Dawson near Baralaba) ----
+B539111-H,B539071-H,dam,Callide Creek inflow into Callide Dam
+B539071-H,B539244-H,,Callide Dam to Linkes Causeway
+B539244-H,B539240-H,,Linkes Causeway to Jambin
+B539240-H,B539068-H,,Jambin to Goovigen
+B539068-H,B539080-H|B539079-H,,Callide Creek at Goovigen; check: joins the Dawson near Baralaba
+# ---- Kroombit Creek (through Kroombit Dam, to Callide Creek) ----
+B539112-H,B539083-H,,Kroombit Dam headwater to tailwater
+B539083-H,B539244-H,,Kroombit Creek; check: joins Callide Creek near Linkes Causeway
+B539105-H,B539244-H,,Grevillea Creek at Folding Hills; check: joins Callide Creek near Linkes Causeway
+B539106-H,B539244-H,,South Kariboe Creek; check: joins Callide Creek near Linkes Causeway
+B539100-H,B539244-H,,Prospect Creek at Red Hill; check: joins Callide Creek near Linkes Causeway
+B539107-H,B539240-H,,Bell Creek at Craiglands; check: joins Callide Creek near Jambin
+# ---- Isaac River (north; to the Mackenzie near Tartrus) ----
+B534026-H,B534003-H,,Isaac River Bridge (Peak Downs Hwy) to Deverill; check
+B534003-H,B534028-H,,Deverill to Fitzroy Developmental Rd Bridge; check
+B534028-H,B534014-H,,Fitzroy Developmental Rd Bridge to Yatton; check
+B534014-H,B534038-H,,Yatton to May Downs Rd; check
+B534038-H,B034096-H,,Isaac River; check: joins the Mackenzie near Tartrus
+# ---- Connors River, Funnel Creek and Lotus Creek (to the Isaac) ----
+B533091-H,B534004-H,,Connors River, Mt Bridget to Pink Lagoon; check
+B534004-H,B534041-H,,Connors River, Pink Lagoon to Lotus Ck Rd; check
+B534041-H,B534014-H,,Connors River; check: joins the Isaac near Yatton
+B533185-H|B534005-H,B533091-H,,Funnel Creek; check: joins the Connors River near Mt Bridget
+B534037-H,B534041-H,,Lotus Creek; check: joins the Connors River near Lotus Ck Rd
+B533113-H,B533091-H,,Prospect Creek (Marlborough-Sarina Rd); check: joins the upper Connors River
+# ---- Denison, Hughes, Stephens, 30 Mile, Bee and Upper Bee creeks (to the Isaac) ----
+B533030-H,B534028-H,,Denison Creek at Braeside; check: joins the Isaac near Fitzroy Developmental Rd
+B534035-H,B534003-H,,Hughes Creek at Dysart Road; check: joins the Isaac near Deverill
+B534036-H,B534028-H,,Stephens Creek; check: joins the Isaac near Fitzroy Developmental Rd
+B534040-H,B534003-H,,30 Mile Creek; check: joins the upper Isaac near Deverill
+B534027-H,B534003-H,,Bee Creek; check: joins the upper Isaac near Deverill
+B533122-H,B534026-H,,Upper Bee Creek; check: joins the upper Isaac (near the Suttor divide)

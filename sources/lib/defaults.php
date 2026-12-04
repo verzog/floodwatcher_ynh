@@ -316,6 +316,26 @@ return [
                 'catchment' => 'condamine',
             ],
             [
+                'key'    => 'floodplain_fitzroy',
+                'label'  => 'Possible floodplain, whole catchment (state, broad-scale)',
+                'hover'  => 'Possible floodplain (state broad-scale map)',
+                'url'    => 'https://spatial-gis.information.qld.gov.au/arcgis/rest/services/FloodCheck/'
+                    . 'RapidHazardAssessment/MapServer/0',
+                // The Fitzroy's own sub-basins in this layer (bin/discover_catchment.php fitzroy). The
+                // big Central Queensland box also returns neighbours (Calliope, Boyne, Styx, Waterpark,
+                // Pioneer, Suttor, Bowen, Shoalwater and the inland rivers), which belong to other
+                // catchments and are left out. These sub-basin names are Fitzroy-specific, so (as for
+                // the other catchments) the where clause scopes it without needing box_of/clip.
+                'where'  => "sub_name IN ('Fitzroy River','Dawson River','Mackenzie River',"
+                    . "'Nogoa River','Comet River','Isaac River')",
+                'batch'  => 1,
+                'offset' => 0.0002,
+                'min_m2' => 2000,
+                'on'     => true,
+                'source' => '© State of Queensland (Department of Resources), FloodCheck Rapid Hazard Assessment',
+                'catchment' => 'fitzroy',
+            ],
+            [
                 'key'    => 'areas',
                 'label'  => 'Areas that can flood (Brisbane)',
                 'hover'  => 'Council flood awareness area',
