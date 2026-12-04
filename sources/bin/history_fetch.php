@@ -45,7 +45,8 @@ $dir = rtrim($hist['dir'], '/') . '/' . $region;
 $lock = sfw_lock('history_' . $region);
 $offset = (int) $qld['tz_offset_hours'] * 3600; // WMIP times are Brisbane time.
 $pause = (int) $hist['pause_ms'] * 1000;
-$maxdays = max(1, (int) ($hist['fetch_days'] ?? 30)); // Longest span per WMIP request (lesson 5).
+$maxdays = max(1, (int) ($hist['fetch_days'] ?? 30)); // Longest span per hourly WMIP request (lesson 5).
+$dailydays = max(1, (int) ($hist['daily_fetch_days'] ?? 730)); // Daily aggregates are light; use a big window.
 $tries = max(1, (int) ($hist['retry_tries'] ?? 3));   // Attempts per request on a transient WMIP timeout.
 $waitms = max(0, (int) ($hist['retry_wait_ms'] ?? 3000)); // Base wait between those attempts (grows per try).
 foreach (['', '/rain', '/events', '/daily'] as $sub) {
@@ -81,7 +82,10 @@ function hist_log(string $dir, string $message): void
 function hist_is_transient(string $msg): bool
 {
     $m = strtolower($msg);
-    foreach (['took too long', 'closed the connection', 'concurrent request', 'timed out', 'timeout'] as $needle) {
+    // WMIP busy/slow, plus curl-level network blips (lib/http.php throws "Request failed: <curl
+    // error>", e.g. "Recv failure: Connection reset by peer"). All clear on a short wait.
+    foreach (['took too long', 'closed the connection', 'concurrent request', 'timed out', 'timeout',
+        'request failed', 'connection reset', 'recv failure', 'connection refused', 'could not resolve'] as $needle) {
         if (str_contains($m, $needle)) {
             return true;
         }
@@ -405,7 +409,7 @@ foreach ($sites as $site) {
         }
         try {
             $series = hist_get_windowed($qld['url'], $site, $params[$p], gmmktime(0, 0, 0, 1, 1, $from) - $offset,
-                gmmktime(0, 0, 0, 1, 1, $thisyear + 1) - $offset - 1, $interval, $offset, $maxdays, $pause, $tries, $waitms);
+                gmmktime(0, 0, 0, 1, 1, $thisyear + 1) - $offset - 1, $interval, $offset, $dailydays, $pause, $tries, $waitms);
             hist_save($file, $series); // null (no data in any window) saves "# none"; an error is not reached here.
         } catch (Throwable $e) {
             $errors++;

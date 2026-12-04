@@ -485,10 +485,15 @@ return [
         'from_year'            => 1990,
         'pause_ms'             => 400,   // Wait between requests to the state service.
         // WMIP closes a request that runs too long (HTTP 408 on a year of hourly data; lesson 5),
-        // so the long-range steps (hourly rainfall, daily record) ask for this many days at a time
-        // and stitch the pieces together. ~30 is close to the event windows that already work;
-        // raise it if your server finds WMIP serves longer spans reliably (fewer requests).
+        // so the hourly rainfall step asks for this many days at a time and stitches the pieces
+        // together. ~30 is close to the event windows that already work; raise it if your server
+        // finds WMIP serves longer spans reliably (fewer requests).
         'fetch_days'           => 30,
+        // The daily whole-record step (step 4) aggregates server-side, so it's light per day and
+        // can use a much bigger window — a year of hourly is ~8760 points, a year of daily is 365.
+        // Keep this well above fetch_days or step 4 fires thousands of tiny requests and hammers
+        // WMIP into timeouts. 730 = two years per request.
+        'daily_fetch_days'     => 730,
         // WMIP serves only about two requests at once; when busy it returns its "client took too
         // long" page or error 219 ("more than 2 concurrent request"). Each request is tried this
         // many times, waiting retry_wait_ms × the attempt number between tries, before it's left
