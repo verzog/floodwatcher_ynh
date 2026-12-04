@@ -496,6 +496,21 @@ return [
             'stanley' => ['143303A', '143306B', '143312A', '143901A'],
             // Upper Brisbane River down to Lake Wivenhoe.
             'upper_brisbane' => ['143007A', '143009A', '143010B', '143015B', '143016A', '143017A', '143921A'],
+            // Fitzroy catchment (basin 130), for travel times and prediction rules. State stations
+            // from data/qld_sites.csv; grouped by the towns that flood worst. Fairbairn Dam sits on
+            // the Nogoa (Craigmore is above it, Duck Ponds below), so the dam attenuates Emerald.
+            // Lower Fitzroy at Rockhampton, with its two big feeders (the Mackenzie and the Dawson).
+            'fitzroy_lower' => ['130005A', '130003B', '130010A', '130105B', '130322A'],
+            // Dawson River (Taroom down to Theodore/Moura/Baralaba) and its creeks.
+            'dawson' => ['130302A', '130317B', '130322A', '130374A', '130313A', '130316A'],
+            // Nogoa River and Theresa Creek (Emerald).
+            'nogoa' => ['130209A', '130219A', '130206A', '130210A'],
+            // Isaac and Connors rivers (north).
+            'isaac' => ['130401A', '130410A', '130403A', '130404A'],
+            // Comet River (and Carnarvon and Brown, its headwaters).
+            'comet' => ['130504B', '130506A', '130510A', '130509A', '130502B'],
+            // Callide Creek, Don River and Dee River (lower Dawson tributaries near Baralaba/Rannes).
+            'callide_dawson' => ['130327A', '130306B', '130349A', '130335A', '130355A', '130378A'],
         ],
         // A heavy-rain event: any station with this much in 24 hours, or the average of the
         // stations with this much in 72 hours. Hourly river data is fetched around each one.

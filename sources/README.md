@@ -1,4 +1,4 @@
-# Flood Watcher (SEQ Flood Watch) — version 0.19.42
+# Flood Watcher (SEQ Flood Watch) — version 0.19.43
 
 A community flood dashboard for Queensland catchments, starting with the Brisbane River and the
 Mary River. It collects rainfall and river heights from public sources, stores them, and shows
@@ -22,6 +22,14 @@ Moving an existing My Webapp install across: see
 in the package.
 
 The rest of this file covers the older manual set-up in My Webapp.
+
+## Changes in 0.19.43
+
+- **Fitzroy history regions.** Added six Fitzroy catchment groups to the flood-history download
+  settings (`history → regions`): `fitzroy_lower` (Rockhampton), `dawson`, `nogoa` (Emerald),
+  `isaac`, `comet` and `callide_dawson`. These let `bin/history_fetch.php <region>` pull the WMIP
+  record for the Fitzroy's state gauges, so travel times and prediction rules can be worked out from
+  past floods. No change to the running site until the history is downloaded and analysed.
 
 ## Changes in 0.19.42
 
