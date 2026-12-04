@@ -438,7 +438,7 @@ B035187-H,B535098-H,,Valeria to Gregory Highway; check
 B535098-H,B535076-H,,Theresa Creek; check: joins the Nogoa near Emerald
 # ---- Sandy Creek (Clermont; to Theresa Creek) ----
 B535028-H,B535103-H,,Clermont to Clermont Bridge; check
-B535103-H,B535162-H,,Sandy Creek; check: joins Theresa Creek near Theresa Creek Dam
+B535103-H,B035187-H,,Sandy Creek at Clermont; check: joins Theresa Creek near Valeria, below Theresa Creek Dam (confirm whether it instead drains into the dam storage, which would make this a dam-held join)
 # ---- Retreat Creek and Policemans Creek (gemfields; to the Nogoa near Emerald) ----
 B535114-H,B535221-H,,Keilambete to Graves Hill; check
 B535221-H,B535100-H,,Graves Hill to Sapphire; check
