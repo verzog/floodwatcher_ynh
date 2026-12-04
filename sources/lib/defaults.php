@@ -484,6 +484,11 @@ return [
         'dir'                  => null,  // Default: history/ in 'var_dir'.
         'from_year'            => 1990,
         'pause_ms'             => 400,   // Wait between requests to the state service.
+        // WMIP closes a request that runs too long (HTTP 408 on a year of hourly data; lesson 5),
+        // so the long-range steps (hourly rainfall, daily record) ask for this many days at a time
+        // and stitch the pieces together. ~30 is close to the event windows that already work;
+        // raise it if your server finds WMIP serves longer spans reliably (fewer requests).
+        'fetch_days'           => 30,
         'regions'              => [
             // Lockyer Valley: state stations from Helidon down to Rifle Range Road, and tributaries.
             'lockyer' => ['143203C', '143207B', '143209B', '143210B', '143212A', '143213C', '143229A', '143233A'],

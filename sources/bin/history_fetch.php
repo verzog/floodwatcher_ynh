@@ -45,6 +45,7 @@ $dir = rtrim($hist['dir'], '/') . '/' . $region;
 $lock = sfw_lock('history_' . $region);
 $offset = (int) $qld['tz_offset_hours'] * 3600; // WMIP times are Brisbane time.
 $pause = (int) $hist['pause_ms'] * 1000;
+$maxdays = max(1, (int) ($hist['fetch_days'] ?? 30)); // Longest span per WMIP request (lesson 5).
 foreach (['', '/rain', '/events', '/daily'] as $sub) {
     if (!is_dir($dir . $sub) && !mkdir($dir . $sub, 0750, true) && !is_dir($dir . $sub)) {
         sfw_fail("Cannot create {$dir}{$sub}");
@@ -99,6 +100,49 @@ function hist_get(string $url, string $site, array $p, int $from, int $to, strin
 }
 
 /**
+ * Fetch a long span from WMIP in windows of at most $maxdays each and merge the readings. WMIP
+ * closes a request that runs too long (HTTP 408 on a year of hourly data; CLAUDE.md lesson 5), so
+ * the long-range steps ask for one window at a time. $from/$to are UTC. A window that errors
+ * throws (lib/http.php / hist_get), so the caller's try/catch records it and the whole span is
+ * retried on the next run; a window with no data is skipped. Returns the merged readings as
+ * [UTC time => value], or null when every window returned no data.
+ *
+ * @param array<string, string> $p
+ * @return array<int, float>|null
+ */
+function hist_get_windowed(
+    string $url,
+    string $site,
+    array $p,
+    int $from,
+    int $to,
+    string $interval,
+    int $offset,
+    int $maxdays,
+    int $pause
+): ?array {
+    $span = $maxdays * 86400;
+    $out = [];
+    $any = false;
+    for ($wstart = $from; $wstart <= $to; $wstart += $span) {
+        $wend = min($wstart + $span - 1, $to);
+        $part = hist_get($url, $site, $p, $wstart, $wend, $interval, $offset);
+        if ($part !== null) {
+            $out += $part;
+            $any = true;
+        }
+        if ($wend < $to) {
+            usleep($pause);
+        }
+    }
+    if (!$any) {
+        return null;
+    }
+    ksort($out);
+    return $out;
+}
+
+/**
  * Save a series as CSV (time UTC, value). A file holding only "# none" means "asked; no data".
  *
  * @param array<int, float>|null $series
@@ -146,7 +190,7 @@ $thisyear = (int) gmdate('Y');
 $from = (int) $hist['from_year'];
 $errors = 0;
 
-// ---------- 1. Hourly rainfall, a year at a time ----------
+// ---------- 1. Hourly rainfall, a year at a time (each year fetched in smaller windows) ----------
 hist_log($dir, "Step 1: hourly rainfall for {$region} (" . count($sites) . " stations, {$from}-{$thisyear}).");
 foreach ($sites as $site) {
     $got = 0;
@@ -156,8 +200,8 @@ foreach ($sites as $site) {
             continue; // Past years don't change; already saved.
         }
         try {
-            $series = hist_get($qld['url'], $site, $params['rain'], gmmktime(0, 0, 0, 1, 1, $y) - $offset,
-                gmmktime(0, 0, 0, 1, 1, $y + 1) - $offset - 1, 'hour', $offset);
+            $series = hist_get_windowed($qld['url'], $site, $params['rain'], gmmktime(0, 0, 0, 1, 1, $y) - $offset,
+                gmmktime(0, 0, 0, 1, 1, $y + 1) - $offset - 1, 'hour', $offset, $maxdays, $pause);
             $got += hist_save($file, $series, true);
         } catch (Throwable $e) {
             $errors++;
@@ -297,24 +341,15 @@ foreach ($sites as $site) {
         if (is_file($file) && filemtime($file) > time() - 86400) {
             continue;
         }
-        $series = [];
-        $any = false;
-        for ($y = $from; $y <= $thisyear; $y += 10) {
-            try {
-                $part = hist_get($qld['url'], $site, $params[$p], gmmktime(0, 0, 0, 1, 1, $y) - $offset,
-                    gmmktime(0, 0, 0, 1, 1, min($y + 10, $thisyear + 1)) - $offset - 1, $interval, $offset);
-                if ($part !== null) {
-                    $series += $part;
-                    $any = true;
-                }
-            } catch (Throwable $e) {
-                $errors++;
-                hist_log($dir, "  {$site} daily {$kind} {$y}s: " . $e->getMessage());
-            }
-            usleep($pause);
+        try {
+            $series = hist_get_windowed($qld['url'], $site, $params[$p], gmmktime(0, 0, 0, 1, 1, $from) - $offset,
+                gmmktime(0, 0, 0, 1, 1, $thisyear + 1) - $offset - 1, $interval, $offset, $maxdays, $pause);
+            hist_save($file, $series); // null (no data in any window) saves "# none"; an error is not reached here.
+        } catch (Throwable $e) {
+            $errors++;
+            hist_log($dir, "  {$site} daily {$kind}: " . $e->getMessage() . ' (will retry next run)');
         }
-        ksort($series);
-        hist_save($file, $any ? $series : null);
+        usleep($pause);
     }
     hist_log($dir, "  {$site}: daily record done.");
 }
