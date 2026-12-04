@@ -164,6 +164,47 @@ function hist_get(
 }
 
 /**
+ * hist_get for one window, but if it still times out after its retries (a window too heavy for
+ * WMIP to serve in time — e.g. hourly rain over the Feb 2022 flood), halve the window and fetch
+ * each half, down to a two-day floor. Only a window WMIP can't serve pays this cost; everything
+ * else returns on the first call. A non-transient error, or a window already at the floor, throws
+ * for the caller to record. Returns merged readings, or null if no half had data.
+ *
+ * @param array<string, string> $p
+ * @return array<int, float>|null
+ */
+function hist_get_split(
+    string $url,
+    string $site,
+    array $p,
+    int $from,
+    int $to,
+    string $interval,
+    int $offset,
+    int $tries,
+    int $waitms,
+    int $pause
+): ?array {
+    try {
+        return hist_get($url, $site, $p, $from, $to, $interval, $offset, $tries, $waitms);
+    } catch (Throwable $e) {
+        if (($to - $from) < 2 * 86400 || !hist_is_transient($e->getMessage())) {
+            throw $e; // Already tiny, or a real error — splitting won't help.
+        }
+    }
+    $mid = intdiv($from + $to, 2);
+    $first = hist_get_split($url, $site, $p, $from, $mid, $interval, $offset, $tries, $waitms, $pause);
+    usleep($pause);
+    $second = hist_get_split($url, $site, $p, $mid + 1, $to, $interval, $offset, $tries, $waitms, $pause);
+    if ($first === null && $second === null) {
+        return null;
+    }
+    $out = ($first ?? []) + ($second ?? []);
+    ksort($out);
+    return $out;
+}
+
+/**
  * Fetch a long span from WMIP in windows of at most $maxdays each and merge the readings. WMIP
  * closes a request that runs too long (HTTP 408 on a year of hourly data; CLAUDE.md lesson 5), so
  * the long-range steps ask for one window at a time. $from/$to are UTC. A window that errors
@@ -192,7 +233,7 @@ function hist_get_windowed(
     $any = false;
     for ($wstart = $from; $wstart <= $to; $wstart += $span) {
         $wend = min($wstart + $span - 1, $to);
-        $part = hist_get($url, $site, $p, $wstart, $wend, $interval, $offset, $tries, $waitms);
+        $part = hist_get_split($url, $site, $p, $wstart, $wend, $interval, $offset, $tries, $waitms, $pause);
         if ($part !== null) {
             $out += $part;
             $any = true;
