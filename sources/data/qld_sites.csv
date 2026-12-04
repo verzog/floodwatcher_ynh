@@ -145,3 +145,55 @@ site_id,name,catchment
 # Calliope stations with river heights (bin/discover_catchment.php calliope, 29/10/2026). The one
 # station sits at the same spot as the BoM Castlehope gauge and merges into one marker.
 132001A,Calliope River at Castlehope,calliope
+# Fitzroy stations with river heights (bin/discover_catchment.php fitzroy, 04/12/2026). A very large
+# basin; many sit at the same spot as a BoM gauge and merge into one marker.
+130003B,Fitzroy River at Riverslea,fitzroy
+130004A,Raglan Creek at Old Station,fitzroy
+130005A,Fitzroy River at The Gap,fitzroy
+130009A,Marlborough Creek at Slopeaway,fitzroy
+130010A,Fitzroy River at Hanrahan's Crossing,fitzroy
+130105B,Mackenzie River at Coolmaringa,fitzroy
+130106A,Mackenzie River at Bingegang,fitzroy
+130113A,Mackenzie River at Rileys Crossing,fitzroy
+130206A,Theresa Creek at Gregory Highway,fitzroy
+130207A,Sandy Creek at Clermont,fitzroy
+130209A,Nogoa River at Craigmore,fitzroy
+130210A,Theresa Creek at Valeria,fitzroy
+130219A,Nogoa River at Duck Ponds,fitzroy
+130302A,Dawson River at Taroom,fitzroy
+130306B,Don River at Rannes Recorder,fitzroy
+130313A,Palm Tree Creek at La Palma,fitzroy
+130316A,Mimosa Creek at Redcliffe,fitzroy
+130317B,Dawson River at Woodleigh,fitzroy
+130319A,Bell Creek at Craiglands,fitzroy
+130322A,Dawson River at Beckers,fitzroy
+130324B,Dawson River at Utopia Downs,fitzroy
+130327A,Callide Creek at Goovigen,fitzroy
+130334A,South Kariboe Creek at Pump Station,fitzroy
+130335A,Dee River at Wura,fitzroy
+130336A,Grevillea Creek at Folding Hills,fitzroy
+130344A,Juandah Creek at Windamere,fitzroy
+130348A,Prospect Creek at Red Hill,fitzroy
+130349A,Don River at Kingsborough,fitzroy
+130355A,Dee River at Kenbula,fitzroy
+130363B,Roundstone Creek at Dawson Highway,fitzroy
+130364B,Dairy Creek at Old Railway,fitzroy
+130366A,Nelson's Gully at Mount Morgan Mine Sump Outflow,fitzroy
+130369A,Dee River at Number 7 Dam Headwater,fitzroy
+130370A,Fletcher Creek at Weir Headwater,fitzroy
+130372A,Mundic Gully at Mundic West Sump,fitzroy
+130374A,Dawson River at Bindaree,fitzroy
+130375A,Robinson Creek at Broadmere,fitzroy
+130376A,Eurombah Creek at Brookfield,fitzroy
+130378A,Dee River at Dululu,fitzroy
+130401A,Isaac River at Yatton,fitzroy
+130403A,Connors River at Mount Bridget,fitzroy
+130404A,Connors River at Pink Lagoon,fitzroy
+130406A,Funnel Creek at Main Road,fitzroy
+130410A,Isaac River at Deverill,fitzroy
+130413A,Denison Creek at Braeside,fitzroy
+130502B,Brown River at Lake Brown,fitzroy
+130504B,Comet River at Comet Weir,fitzroy
+130506A,Comet River at The Lake,fitzroy
+130509A,Carnarvon Creek at Rewan,fitzroy
+130510A,Comet River at Springsure Creek Junction,fitzroy

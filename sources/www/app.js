@@ -807,6 +807,7 @@
     top.appendChild(el('span', 'dam-chip dam-' + d.state, DAM_STATES[d.state] || d.state));
     top.appendChild(el('strong', null, d.name));
     box.appendChild(top);
+    if (d.owner) { box.appendChild(el('div', 'small', d.owner)); }
     d.why.forEach(function (w) { box.appendChild(el('div', null, w.charAt(0).toUpperCase() + w.slice(1) + '.')); });
     var facts = [];
     if (d.pct !== null) { facts.push(d.pct.toFixed(1) + '% full (Seqwater' + (d.observed ? ', ' + d.observed : '') + ')'); }
@@ -828,11 +829,15 @@
       b.addEventListener('click', function () { map.closePopup(); select(pair[1]); });
       links.appendChild(b);
     });
-    var a = el('a', null, 'Seqwater dam levels and releases');
-    a.href = (state.data && state.data.dams_source) || 'https://www.seqwater.com.au/water-supply/dam-levels';
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    links.appendChild(a);
+    // The Seqwater levels page only covers the south-east dams; others (Sunwater etc.) have no live
+    // feed, so their state is from the BoM gauges alone and there's no equivalent page to link.
+    if (d.has_seqwater) {
+      var a = el('a', null, 'Seqwater dam levels and releases');
+      a.href = (state.data && state.data.dams_source) || 'https://www.seqwater.com.au/water-supply/dam-levels';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      links.appendChild(a);
+    }
     box.appendChild(links);
     return box;
   }

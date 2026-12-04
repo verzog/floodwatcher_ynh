@@ -141,6 +141,8 @@ function sfw_dams_status(array $cfg, array $items, array $byid, array $seq, int 
         $out[] = [
             'key'         => $d['key'],
             'name'        => $d['name'],
+            'owner'       => $d['owner'] ?? null,
+            'has_seqwater' => ($d['seqwater'] ?? '') !== '',
             'lat'         => (float) $d['lat'],
             'lon'         => (float) $d['lon'],
             'node'        => $d['node'] ?? null,
