@@ -562,6 +562,23 @@ return [
             ['key' => 'kurwongbah', 'name' => 'Lake Kurwongbah', 'seqwater' => 'Sideling Creek', 'lat' => -27.2572,
                 'lon' => 152.9528, 'level' => 'B540605-H', 'tail' => null, 'fsl' => null,
                 'node' => 'B540204-H', 'catchment' => 'pine'],
+            // Northern dams outside Seqwater's reach (no live Seqwater feed). State comes from the BoM
+            // lake gauge (live level, "below full") and the tailwater gauge where there is one (a rise
+            // means releases). 'fsl' stays null: the dam-levels layer gives a full supply level in
+            // metres AHD, but these lake gauges read local gauge height, so the two aren't comparable
+            // (locations/owners/FSL from Structure/PhysicalInfrastructure "Dam walls major", 04/12/2026).
+            ['key' => 'fairbairn', 'name' => 'Fairbairn Dam', 'seqwater' => '', 'owner' => 'Sunwater',
+                'lat' => -23.6499, 'lon' => 148.0660, 'level' => 'B035241-H', 'tail' => null, 'fsl' => null,
+                'catchment' => 'fitzroy'],
+            ['key' => 'callide', 'name' => 'Callide Dam', 'seqwater' => '', 'owner' => 'Sunwater',
+                'lat' => -24.3673, 'lon' => 150.6156, 'level' => 'B539071-H', 'tail' => null, 'fsl' => null,
+                'catchment' => 'fitzroy'],
+            ['key' => 'kroombit', 'name' => 'Kroombit Dam', 'seqwater' => '', 'owner' => 'Sunwater',
+                'lat' => -24.4174, 'lon' => 150.7726, 'level' => 'B539112-H', 'tail' => 'B539083-H', 'fsl' => null,
+                'catchment' => 'fitzroy'],
+            ['key' => 'awoonga', 'name' => 'Awoonga Dam', 'seqwater' => '', 'owner' => 'Gladstone Area Water Board',
+                'lat' => -24.0705, 'lon' => 151.3119, 'level' => 'B539131-H', 'tail' => 'B539125-H', 'fsl' => null,
+                'node' => 'B539131-H', 'catchment' => 'boyne'],
         ],
     ],
 

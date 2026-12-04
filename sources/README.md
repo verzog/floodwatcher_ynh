@@ -1,4 +1,4 @@
-# Flood Watcher (SEQ Flood Watch) — version 0.19.40
+# Flood Watcher (SEQ Flood Watch) — version 0.19.41
 
 A community flood dashboard for Queensland catchments, starting with the Brisbane River and the
 Mary River. It collects rainfall and river heights from public sources, stores them, and shows
@@ -22,6 +22,17 @@ Moving an existing My Webapp install across: see
 in the package.
 
 The rest of this file covers the older manual set-up in My Webapp.
+
+## Changes in 0.19.41
+
+- **Northern dams with live state (no Seqwater feed needed).** Added Fairbairn, Callide and Kroombit
+  dams (Fitzroy) and Awoonga Dam (Boyne) as dam markers. North of south-east Queensland there's no
+  live Seqwater feed, so their state comes from the BoM gauges alone: the live lake level and trend
+  ("below full"), and "flood releases" when the gauge below the dam rises. The popup shows the owner
+  (e.g. Sunwater) and drops the Seqwater link for these. Dam locations, owners and types come from
+  the state "Dam walls major" spatial layer. (Full supply levels from that layer are in metres AHD
+  while the lake gauges read local gauge height, so they aren't compared — a storage "% full" would
+  need a matching source.) More northern dams and the run-of-river weirs can follow.
 
 ## Changes in 0.19.40
 
