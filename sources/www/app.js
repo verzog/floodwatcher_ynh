@@ -95,6 +95,7 @@
     compare: null,        // A second catchment also shown on the map, or null.
     catchments: [],       // [{key, name, status: 'live' | 'construction', bbox: [S, W, N, E]}].
     outlines: {},         // Catchment key -> its outline layer, once loaded.
+    outlineRings: {},     // Catchment key -> its decoded outline rings, for point-in-catchment tests.
     alertScope: 'here',   // Alerts card: 'here' (this catchment, in view) or 'all' (every catchment).
     trafficData: null,
     cameras: []
@@ -1728,6 +1729,57 @@
     placePopup(latlng, name, true);
   }
 
+  /**
+   * Load a catchment's outline as decoded rings (one entry per feature, each a list of rings),
+   * for point-in-catchment tests. Cached; resolves to null if it can't be fetched.
+   */
+  function loadCatchmentRings(key) {
+    if (Object.prototype.hasOwnProperty.call(state.outlineRings, key)) {
+      return Promise.resolve(state.outlineRings[key]);
+    }
+    return fetch('data/catchments/' + key + '.json?t=' + (state.catchmentsGenerated || 0))
+      .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+      .then(function (data) {
+        var feats = (data.f || []).map(function (f) { return f.r.map(decodeRing); });
+        state.outlineRings[key] = feats;
+        return feats;
+      })
+      .catch(function () { state.outlineRings[key] = null; return null; });
+  }
+
+  /**
+   * The live catchment whose outline contains a point, or null. Only live catchments whose bounding
+   * box holds the point are tested, so at most a few outlines are ever fetched.
+   */
+  function catchmentAtPoint(lat, lon) {
+    var cands = state.catchments.filter(function (c) {
+      return catchmentLive(c.key) && c.bbox &&
+        lat >= c.bbox[0] && lat <= c.bbox[2] && lon >= c.bbox[1] && lon <= c.bbox[3];
+    });
+    if (!cands.length) { return Promise.resolve(null); }
+    return Promise.all(cands.map(function (c) { return loadCatchmentRings(c.key); }))
+      .then(function (featsList) {
+        for (var i = 0; i < cands.length; i++) {
+          var feats = featsList[i];
+          if (feats && feats.some(function (rings) { return insideRings(rings, lat, lon); })) {
+            return cands[i].key;
+          }
+        }
+        return null;
+      });
+  }
+
+  /**
+   * Go to a searched place: switch to the live catchment that contains it (so its gauges show),
+   * then move the map there. Falls back to just moving if the place is outside the live catchments.
+   */
+  function selectPlace(lat, lon, name) {
+    catchmentAtPoint(lat, lon).then(function (key) {
+      if (key && key !== state.catchment) { setCatchment(key, { keepView: true }); }
+      goToPlace(lat, lon, name);
+    });
+  }
+
   document.getElementById('search-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var q = document.getElementById('search-input').value.trim();
@@ -1741,10 +1793,11 @@
     list.textContent = '';
     status.hidden = false;
     status.textContent = 'Searching…';
-    // Search the catchments on screen and a little around them (both, when comparing; south-east
-    // Queensland until a box is known). bbox is [south, west, north, east]; the viewbox Nominatim
-    // wants is west, north, east, south.
-    var boxes = activeCatchments().map(catchmentInfo).filter(function (x) { return x && x.bbox; });
+    // Search across all the live catchments and a little around them, so a town in any of them can
+    // be found and jumped to (the catchment is switched to match when a result is chosen). Falls
+    // back to south-east Queensland until the boxes are known. bbox is [south, west, north, east];
+    // the viewbox Nominatim wants is west, north, east, south.
+    var boxes = state.catchments.filter(function (c) { return catchmentLive(c.key) && c.bbox; });
     var b;
     if (boxes.length) {
       var s = Infinity, w = Infinity, n = -Infinity, e = -Infinity;
@@ -1763,7 +1816,7 @@
       .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
       .then(function (results) {
         if (!results.length) {
-          status.textContent = 'No matches in or near the ' + catchmentName(state.catchment) + ' catchment. Try a street and suburb.';
+          status.textContent = 'No matches in or near the live catchments. Try a street and suburb.';
           return;
         }
         status.hidden = true;
@@ -1773,7 +1826,7 @@
           btn.type = 'button';
           btn.addEventListener('click', function () {
             list.hidden = true;
-            goToPlace(parseFloat(res.lat), parseFloat(res.lon), res.display_name.split(',')[0]);
+            selectPlace(parseFloat(res.lat), parseFloat(res.lon), res.display_name.split(',')[0]);
           });
           li.appendChild(btn);
           list.appendChild(li);

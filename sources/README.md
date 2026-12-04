@@ -1,4 +1,4 @@
-# Flood Watcher (SEQ Flood Watch) — version 0.19.38
+# Flood Watcher (SEQ Flood Watch) — version 0.19.39
 
 A community flood dashboard for Queensland catchments, starting with the Brisbane River and the
 Mary River. It collects rainfall and river heights from public sources, stores them, and shows
@@ -22,6 +22,15 @@ Moving an existing My Webapp install across: see
 in the package.
 
 The rest of this file covers the older manual set-up in My Webapp.
+
+## Changes in 0.19.39
+
+- **Place search now switches catchment.** Searching for a town or place (the "Find a place" box)
+  now works across every live catchment, not just the one on screen, and when you pick a result the
+  page switches to the catchment that contains it before moving there — so its gauges are shown. If
+  the place isn't inside a live catchment, the map still moves there as before. (The catchment is
+  found client-side by testing the place against each candidate catchment's outline, so no extra
+  server calls.)
 
 ## Changes in 0.19.38
 
